@@ -4,7 +4,7 @@ The Grade R–12 website is at the repository root, with Foundation, Intermediat
 
 ## Local preview
 
-Serve the repository with a static server, for example:
+Build the private review with `python3 tools/publish-focused/prepare_review_branch.py --preview`, then serve the repository with a static server, for example:
 
 ```text
 python3 -m http.server 8001 --bind 127.0.0.1
@@ -17,7 +17,7 @@ Open `http://127.0.0.1:8001/`.
 - Direct Google application links and shared View fees access.
 - Careers page for teaching and administration applications, with a Google Form and a CV email address.
 - Ungated 2027 grade-fee popup with a fixed title/close control and Apply action.
-- Full Admissions benefits plus expandable popup summary; optional aftercare is separated from tuition inclusions.
+- Tuition-led 2027 fee popup with clickable grade-specific inclusions, an optional stationery offer and prominent scholarship interest. Aftercare is free for Grades R–1 and R650/month for Grades 2–12.
 - Direct Google Calendar booking links for school visits, with phone, WhatsApp and email available for help.
 - Concise phase-specific copy, consistent names/actions/footer and mobile refinements.
 - Poster-first mobile hero and a quiet desktop background video; no visible video control.

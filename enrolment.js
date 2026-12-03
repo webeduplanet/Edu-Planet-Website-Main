@@ -1,13 +1,18 @@
 (async function(){'use strict';
-const dialog=document.getElementById('fees-dialog'),gradeSelect=document.getElementById('fee-grade-select'),inclusions=document.getElementById('fee-inclusions');
+const dialog=document.getElementById('fees-dialog'),gradeSelect=document.getElementById('fee-grade-select');
 let config;
 const ready=fetch('enrolment-config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>config=data).catch(()=>null);
 function updateFeeGrade(){
  const option=gradeSelect.options[gradeSelect.selectedIndex],group=option?.dataset.feeGroup??'';
  for(const panel of document.querySelectorAll('[data-fee-group-panel]'))panel.hidden=panel.dataset.feeGroupPanel!==group;
- const heading=document.getElementById('fee-grade-heading');heading.hidden=!group;heading.textContent=group?'Fees for '+option.textContent:'';
+ const heading=document.getElementById('fee-grade-heading');heading.hidden=!group;heading.textContent=group?'Monthly fees for '+option.textContent:'';
  document.getElementById('fee-grade-empty').hidden=Boolean(group);
- document.getElementById('fee-scholarship-offer').hidden=!group;
+ document.getElementById('fee-aftercare-benefit').hidden=Boolean(group)&&!['R','1'].includes(gradeSelect.value);
+ for(const panel of document.querySelectorAll('[data-inclusions-grade]'))panel.hidden=panel.dataset.inclusionsGrade!==gradeSelect.value;
+ // Reuse the selected breakdown total so its estimate and the fee summary agree.
+ const inclusionsValue=document.querySelector('#fee-inclusions [data-inclusions-grade="'+gradeSelect.value+'"] .inclusions-value-total dd')?.textContent;
+ for(const label of document.querySelectorAll('[data-inclusions-value]'))label.textContent=inclusionsValue?'(Valued at '+inclusionsValue+')':'';
+ document.getElementById('inclusions-grade-empty').hidden=Boolean(group);
 }
 gradeSelect.addEventListener('change',()=>{updateFeeGrade();try{sessionStorage.setItem('eduplanet-fee-grade',gradeSelect.value);}catch{}});
 try{const saved=sessionStorage.getItem('eduplanet-fee-grade');if(saved&&['R',...Array.from({length:12},(_,i)=>String(i+1))].includes(saved))gradeSelect.value=saved;}catch{}
@@ -24,7 +29,6 @@ for(const button of document.querySelectorAll('[data-open-fees]'))button.addEven
 if(new URL(location.href).searchParams.get('view')==='fees')openFees();
 for(const link of document.querySelectorAll('[data-fees-apply]'))link.addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{
- inclusions.open=false;
  document.getElementById('fee-discounts').open=false;
  if(feesFromMenu){document.querySelector('.nav-toggle')?.focus();feesFromMenu=false;}
 });

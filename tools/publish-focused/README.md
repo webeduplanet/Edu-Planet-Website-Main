@@ -22,7 +22,7 @@ Do not run the historical `tools/build_pages.py`; it generates an older website.
 
 - Every Apply now link opens the existing school Google application form directly.
 - View fees opens the current page’s grade-fee popup. There is no contact gate. Only the selected grade is remembered in session storage; no contact details are stored there.
-- Full benefits remain visible on Admissions, with a shorter expandable summary in the popup. Stationery and optional aftercare are identified separately.
+- Full benefits remain visible on Admissions. The fee popup leads with tuition and separates the monthly inclusions charge, complete monthly total and registration. Click the inclusions amount for grade-specific estimated benefits. Additional arrangements links to the optional Grade 4–12 stationery offer and PDF checklists. Aftercare is free for Grades R–1 and R650/month for Grades 2–12.
 - Make an appointment links open the owner-supplied Google Calendar booking page in a new tab. They work directly in HTML, including without JavaScript; `VISIT_CALENDAR_URL` stores the same link. Parents choose a time and complete their booking on Google Calendar. Phone, WhatsApp and email remain available for help.
 - Step 1 links Download the PDF form directly to the owner-supplied Google Drive PDF. The viewer opens in a new tab and offers download and print, including without signing in. `APPLICATION_PDF_URL` stores the same link.
 - Register interest opens the supplied Google sponsorship form in a new tab. No scholarship contact details are collected or emailed by this website. Response collection and any email notifications are managed in the Google Form. `SCHOLARSHIP_FORM_URL` stores the link.
@@ -39,7 +39,7 @@ Reports, tools, original source media and local `output/` and `tmp/` drafts are 
 
 1. Edit the Google Form: remove Grade RR; review its title, duplicate contact questions, academic-support wording, optional marketing questions, second page and confirmation. Website access alone does not grant editor access to that form.
 2. The current application PDF and booking calendar have both been supplied and connected. Keep these destinations current in the source configuration and matching HTML links.
-3. Confirm aftercare hours/charges, phase entry requirements, document checklist, subject combinations and examination-board details before publishing additional specifics.
+3. Confirm aftercare hours and availability, phase entry requirements, document checklist, subject combinations and examination-board details before publishing additional specifics.
 4. Supply approved current results, staff credentials, parent testimonials and relevant reels before adding new evidence or claims.
 5. Confirm the sponsorship Google Form’s parent access/sign-in requirements, response destination and desired notifications. Verification stopped at Google sign-in; no form was submitted.
 6. The Meta Pixel measures page views on the school website. Measuring completed applications and appointments requires separate setup on the external form and booking services.

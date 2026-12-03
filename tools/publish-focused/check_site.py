@@ -94,12 +94,28 @@ def check(preview=False):
                     f'{name}: discounts must start collapsed')
             require(re.findall(r'<li>(.*?)</li>', discounts[1]) == [row['label'] for row in fee_rows[2:]],
                     f'{name}: incorrect discount rates before grade selection')
-            for section, rows in [(text[:discounts.start()], fee_rows[:2]), (discounts[1], fee_rows[2:])]:
+            for section, rows in [(discounts[1], fee_rows[2:])]:
                 panels = re.findall(r'<dl class="selected-grade-fees" data-fee-group-panel="(\d+)" hidden>(.*?)</dl>', section, re.S)
                 expected = [(str(group), [(row['label'], f'R{row["amounts"][group]:,}') for row in rows])
                             for group in range(len(fee_schedule['grades']))]
                 actual = [(group, re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', panel)) for group, panel in panels]
                 require(actual == expected, f'{name}: incorrect fee rows or amounts')
+        main_fees = re.search(r'<div id="fee-grade-results".*?</div>\s*(?=<aside id="fee-aftercare-benefit")', text, re.S)
+        require(bool(main_fees), f'{name}: fee results missing')
+        if main_fees:
+            panels = re.findall(r'<dl class="selected-grade-fees" data-fee-group-panel="(\d+)" hidden>(.*?)</dl>', main_fees[0], re.S)
+            require(len(panels) == len(fee_schedule['grades']), f'{name}: missing grade fee panels')
+            for group, panel in panels:
+                i = int(group)
+                amounts = re.findall(r'<dd>(?:<a[^>]*>)?(R[\d,]+)', panel)
+                expected = [fee_schedule['tuition'][i], fee_schedule['monthlyInclusions'][i], fee_rows[1]['amounts'][i], fee_rows[0]['amounts'][i]]
+                require(amounts == [f'R{amount:,}' for amount in expected], f'{name}: tuition, inclusions, total or registration mismatch for group {group}')
+                require(expected[0] + expected[1] == expected[2], f'{name}: monthly components do not add up')
+                require('data-open-dialog="fee-inclusions"' in panel, f'{name}: inclusions fee must open breakdown')
+        require('stationery-offer' in page.ids and 'fee-inclusions' in page.ids, f'{name}: fee detail dialogs missing')
+        require(set(re.findall(r'data-inclusions-grade="([^"]+)"', text)) == set(fee_schedule['inclusionsByGrade']), f'{name}: incomplete grade inclusions')
+        require('<dt>Grades R–1</dt><dd>FREE</dd>' in text and '<dt>Grades 2–12</dt><dd>R650/month</dd>' in text, f'{name}: confirmed aftercare prices missing')
+        require('aria-label="Register interest in scholarships or financial aid"' in text and 'Scholarships &amp; financial aid' in text, f'{name}: scholarship interest action missing')
         if name != '404.html':
             robots = [attrs.get('content', '') for tag, attrs in page.nodes if tag == 'meta' and attrs.get('name') == 'robots']
             require(any('noindex' in value for value in robots) == preview, f'{name}: indexing mode incorrect')

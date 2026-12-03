@@ -1,8 +1,4 @@
 User-agent: *
-Allow: /
-Disallow: /tools/
-Disallow: /reports/
-Disallow: /output/
-Disallow: /tmp/
+Disallow: /
 
 Sitemap: https://www.eduplanet.co.za/sitemap.xml

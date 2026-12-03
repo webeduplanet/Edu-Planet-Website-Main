@@ -173,3 +173,110 @@
  .selected-grade-fees>div { padding:12px; }
  .fee-disclosure { margin-block:20px; }
 }
+
+/* Tuition leads; the complete monthly amount stays alongside its components. */
+.selected-grade-fees .selected-grade-tuition { background:var(--brand); color:#fff; padding:22px 18px; }
+.selected-grade-tuition dt { color:#fff; font-size:1rem; font-weight:650; }
+.selected-grade-tuition dd { color:#fff; font-size:1.25rem; font-weight:650; }
+.selected-grade-fees .selected-grade-monthly { background:#eaf2f8; }
+.selected-grade-monthly dd { font-size:1.25rem; }
+.selected-grade-fees dt { font-size:1rem; }
+.fee-row-hint { display:block; font-size:.875rem; font-weight:400; margin-top:3px; }
+.selected-grade-inclusions dd a { display:block; text-align:right; color:var(--brand); text-decoration:underline; text-underline-offset:3px; padding:3px 0; }
+.selected-grade-inclusions dd a:hover { color:#07355c; }
+.selected-grade-inclusions dd a:focus-visible { outline:3px solid #8ac7ee; outline-offset:4px; border-radius:2px; }
+/* A year-specific promotion remains visible for families comparing grades. */
+.fee-aftercare-benefit { margin:18px 0; padding:18px 20px; background:#e8f5ed; border:1px solid #a8d1b7; border-left:5px solid #297143; border-radius:7px; color:#174c2e; }
+.fee-aftercare-benefit h3 { margin:0 0 8px; color:#174c2e; font-size:1.25rem; line-height:1.35; }
+.fee-aftercare-benefit p { margin:0; color:#245a39; font-size:1rem; line-height:1.5; }
+.stationery-payment { margin:12px 0 24px; padding:0 0 20px; border-block:1px solid #cbdfea; }
+.stationery-payment p { overflow-wrap:anywhere; }
+.fees-dialog .fee-payment-note { font-size:.875rem; margin:16px 0; }
+.optional-services p { font-size:1rem; }
+.optional-services p + p { margin-top:14px; }
+.fee-scholarship-offer { padding:22px; border-radius:7px; background:#103d64; color:#fff; border-top:4px solid #87c6ed; }
+.fee-scholarship-offer h3 { margin:0 0 10px; color:#fff; font-size:1.25rem; }
+.fee-scholarship-offer p { color:#f1f6fa; font-size:1rem; }
+.fee-scholarship-offer .scholarship-conditions { font-size:.875rem; color:#d2e5f2; }
+.fee-scholarship-offer .btn { margin-top:6px; background:#fff; color:#103d64; border-color:#fff; }
+.fee-scholarship-offer .btn:hover { background:#e8f3fa; border-color:#e8f3fa; }
+.fee-info-dialog [hidden] { display:none!important; }
+.fee-info-dialog { overscroll-behavior:contain; }
+.fee-info-dialog .preview-dialog__top { position:sticky; top:-40px; padding:12px 0; background:var(--canvas); z-index:1; }
+.fee-info-dialog h3 { font-size:1.125rem; margin:22px 0 12px; }
+.fee-info-dialog p,.fee-info-dialog li { font-size:1rem; }
+.inclusions-value-list { margin:0 0 20px; }
+.inclusions-value-list>div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:15px; padding:12px 0; border-bottom:1px solid #d5e2eb; }
+.inclusions-value-list dt,.inclusions-value-list dd { font-size:1rem; line-height:1.5; }
+.inclusions-value-list dd { margin:0; font-weight:650; white-space:nowrap; }
+.inclusions-value-total { color:var(--brand); font-weight:700; }
+.fee-info-dialog .inclusions-value-note { font-size:.875rem; }
+.stationery-dialog[open] { width:min(720px,calc(100% - 32px)); max-width:720px; }
+.stationery-intro { color:var(--brand)!important; font-weight:650; }
+.stationery-options { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+.stationery-options article { padding:20px; border:1px solid #cbdfea; border-radius:7px; background:#f0f6fa; }
+.stationery-options .stationery-combo { background:#e4f0f8; border-color:#91bad6; }
+.stationery-options h3 { margin:10px 0 12px; }
+.stationery-options p { margin-bottom:12px; }
+.stationery-options .stationery-price { font-size:2.15rem; font-weight:750; color:var(--brand); margin-bottom:12px; line-height:1.2; }
+.stationery-options .stationery-option-label { font-size:.875rem; font-weight:700; color:var(--brand); }
+.stationery-downloads { padding:0 0 10px; border-top:1px solid #cbdfea; }
+.fee-grade-choice select { appearance:none; padding-right:42px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23103d64' stroke-width='2'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 15px center; }
+@media(max-width:480px) {
+ .selected-grade-fees .selected-grade-tuition { padding:18px 12px; }
+ .fee-scholarship-offer { padding:20px 18px; }
+ .optional-services { padding:20px 18px; }
+ .stationery-options { grid-template-columns:1fr; }
+ .fee-info-dialog .preview-dialog__top { top:-24px; }
+}
+
+/* Compact arrangements with native expanding toggles. */
+.arrangements-section { padding:20px 24px 0; }
+.arrangements-section>h3 { margin:0 0 12px; font-size:1.25rem; }
+.arrangement-item { border-top:1px solid #d5e2eb; }
+.arrangement-item>summary { display:flex; align-items:center; gap:14px; min-height:64px; padding:16px 0; list-style:none; cursor:pointer; color:var(--text); font-size:1rem; font-weight:650; line-height:1.45; }
+.arrangement-item>summary::-webkit-details-marker { display:none; }
+.arrangement-item>summary::after { content:'+'; margin-left:auto; width:28px; height:28px; display:flex; align-items:center; justify-content:center; flex:none; border-radius:4px; background:#edf4f8; color:var(--brand); font-size:1.5rem; font-weight:400; }
+.arrangement-item[open]>summary::after { content:'−'; }
+.arrangement-item>summary:hover { color:var(--brand); }
+.arrangement-item>summary:focus-visible { outline:3px solid #8ac7ee; outline-offset:3px; border-radius:4px; }
+.arrangement-item summary small { display:block; margin-top:3px; color:var(--text-muted); font-size:.875rem; font-weight:400; line-height:1.5; }
+.arrangement-body { padding:0 0 20px; }
+.arrangements-section .arrangement-body p { margin:0; font-size:1rem; line-height:1.55; }
+.arrangements-section .arrangement-body .arrangement-meta { font-size:.875rem; color:var(--text-muted); }
+.arrangement-action { display:inline-flex; align-items:center; min-height:44px; margin-top:12px; padding:8px 12px; border:1px solid #b7cbd9; border-radius:5px; color:var(--brand); background:#f6f9fc; font-size:.875rem; font-weight:650; line-height:1.5; text-decoration:none; }
+.arrangement-action:hover { background:#eaf2f8; border-color:var(--brand); }
+.arrangement-action:focus-visible { outline:3px solid #8ac7ee; outline-offset:3px; }
+.arrangement-rates { margin:0 0 10px; }
+.arrangement-rates>div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:baseline; padding:9px 12px; background:#f3f7fa; }
+.arrangement-rates>div + div { margin-top:4px; }
+.arrangement-rates dt,.arrangement-rates dd { font-size:1rem; line-height:1.5; }
+.arrangement-rates dd { margin:0; font-weight:700; white-space:nowrap; }
+.arrangement-rates .arrangement-free { background:#e8f5ed; color:#174c2e; }
+.financial-support-options { list-style:none; padding:0; margin:18px 0; }
+.financial-support-options li { padding-left:12px; border-left:2px solid #87c6ed; font-size:1rem; line-height:1.5; }
+.financial-support-options li + li { margin-top:16px; }
+.financial-support-options strong,.financial-support-options span { display:block; }
+.financial-support-options strong { color:#fff; margin-bottom:3px; }
+.financial-support-options span { color:#e2edf5; }
+.fee-scholarship-offer .scholarship-conditions { margin:14px 0 0; }
+@media(max-width:480px) {
+ .arrangements-section { padding:20px 18px 0; }
+ .arrangement-action { width:100%; justify-content:center; text-align:center; box-sizing:border-box; }
+ .arrangement-rates>div { padding-inline:8px; gap:8px; }
+}
+
+/* Financial support uses the same accessible expanding pattern. */
+.fee-scholarship-offer { padding:0; }
+.fee-scholarship-offer>summary { display:flex; align-items:center; gap:14px; min-height:64px; padding:18px 22px; list-style:none; cursor:pointer; color:#fff; font-size:1.125rem; font-weight:700; line-height:1.4; }
+.fee-scholarship-offer>summary::-webkit-details-marker { display:none; }
+.fee-scholarship-offer>summary::after { content:'+'; margin-left:auto; width:28px; height:28px; display:flex; align-items:center; justify-content:center; flex:none; border:1px solid #ffffff55; border-radius:4px; color:#fff; font-size:1.5rem; font-weight:400; }
+.fee-scholarship-offer[open]>summary::after { content:'−'; }
+.fee-scholarship-offer>summary:hover { background:#ffffff08; }
+.fee-scholarship-offer>summary:focus-visible { outline:3px solid #8ac7ee; outline-offset:3px; border-radius:4px; }
+.financial-support-body { padding:0 22px 22px; }
+.financial-support-body .financial-support-options { margin-top:0; }
+@media(max-width:480px) {
+ .fee-scholarship-offer>summary { padding:18px; }
+ .financial-support-body { padding:0 18px 20px; }
+}
