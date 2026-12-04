@@ -27,7 +27,7 @@ setTimeout(function () {
      block rendering or to fail on a filtered network. -->
 <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css?v=35b95e7e6d">
-<link rel="stylesheet" href="preview.css?v=253f804f46"><link rel="stylesheet" href="focused.css?v=896fc9d4fa"><link rel="stylesheet" href="enrolment.css?v=f5a46e1ce0"><link rel="canonical" href="https://www.eduplanet.co.za/about.html">
+<link rel="stylesheet" href="preview.css?v=253f804f46"><link rel="stylesheet" href="focused.css?v=896fc9d4fa"><link rel="stylesheet" href="enrolment.css?v=46add94f44"><link rel="canonical" href="https://www.eduplanet.co.za/about.html">
 <meta property="og:url" content="https://www.eduplanet.co.za/about.html">
 <meta property="og:image" content="https://www.eduplanet.co.za/assets/img/hero-poster.jpg">
 <meta name="robots" content="noindex, nofollow">
@@ -190,7 +190,7 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
    </dl>
   </div>
   <aside id="fee-aftercare-benefit" class="fee-aftercare-benefit" aria-labelledby="aftercare-promotion-title">
-   <h3 id="aftercare-promotion-title">FREE aftercare · Grades R–1</h3>
+   <h3 id="aftercare-promotion-title"><span class="aftercare-free">FREE aftercare</span><span class="aftercare-grades">For Grades R–1</span></h3>
    <p>Valued at <strong>R650/month</strong> · After school until <strong>5pm</strong>.</p>
   </aside>
   <p class="fee-payment-note">12 payments per year. Registration is separate and non-refundable.</p>
@@ -264,6 +264,10 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
     <div class="arrangement-body"><p>Events, excursions, camps and sports tours are charged separately. Costs are communicated in advance.</p></div>
    </details>
   </aside>
+  <details class="fee-disclosure fee-referral-offer">
+   <summary><span>Parent referral programme<small>Refer a family. Receive R1,000 towards your school fees.</small></span></summary>
+   <div class="fee-disclosure__body"><p>Invite a family to apply. Ask them to enter <strong>your name and mobile number</strong> in “Who referred you to EduPlanet?” on their application.</p><p>Your R1,000 school-fee credit follows after the referred learner successfully completes <strong>three paid months</strong>, provided your family’s account is <strong>in good standing</strong>.</p><a class="text-link" href="#parent-referral-programme" data-open-dialog="parent-referral-programme" aria-haspopup="dialog" aria-controls="parent-referral-programme">Get an invitation to share</a></div>
+  </details>
   <details id="fee-scholarship-offer" class="fee-scholarship-offer" aria-labelledby="fee-scholarship-title">
    <summary><span id="fee-scholarship-title">Scholarships &amp; financial aid</span></summary>
    <div class="financial-support-body">
@@ -324,6 +328,24 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
  <section class="stationery-payment" aria-labelledby="stationery-payment-title"><h3 id="stationery-payment-title">EFT payment details</h3><p><strong>Eduplanet School · First National Bank</strong><br>Account: 6261 7597 466<br>Branch code: 250 655</p><p>Reference: Learner name + surname + grade + pack code.<br>Example: Sam Mokoena G7 FC.<br><strong>FC</strong> = Full Combo · <strong>SP</strong> = Starter Pack · <strong>LP</strong> = Learning Support Pack.</p><p>Use FC for all combo instalments. Send proof of payment to <a href="mailto:accounts@eduplanet.co.za">accounts@eduplanet.co.za</a>.</p></section>
  <button type="button" class="btn btn--primary" data-close-dialog>Close stationery details</button>
 </dialog>
+
+<dialog class="preview-dialog fee-info-dialog referral-programme-dialog" id="parent-referral-programme" aria-labelledby="parent-referral-programme-title" aria-describedby="referral-composer-description">
+ <div class="preview-dialog__top"><h2 id="parent-referral-programme-title">Prepare your invitation</h2><button type="button" data-close-dialog aria-label="Close invitation">×</button></div>
+ <p id="referral-composer-description">Add your details, then copy the message to send to the family.</p>
+ <div class="referral-share" data-referral-share>
+  <div class="referral-composer-fields" data-referral-fields hidden>
+   <div><label for="referral-parent-name">Your name</label><input id="referral-parent-name" type="text" autocomplete="name" maxlength="80" required autofocus data-referral-name></div>
+   <div><label for="referral-parent-mobile">Your mobile number</label><input id="referral-parent-mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required data-referral-mobile></div>
+  </div>
+  <p class="referral-composer-note">Your details stay on this page and appear in the invitation you copy.</p>
+  <div class="referral-message-preview"><label for="dialog-referral-invitation">Message preview</label><textarea id="dialog-referral-invitation" rows="6" readonly data-referral-message>I thought EduPlanet might suit your family. You can apply here: https://docs.google.com/forms/d/e/1FAIpQLScvcPgIQBKiv7iKn_6qZiruPIOeQ464HQEsWTzH6ri8QJT2MA/viewform
+
+If you apply, please enter [your name] ([your mobile number]) under “Who referred you to EduPlanet?” so the school can record the referral.</textarea></div>
+  <div class="referral-actions"><button class="btn btn--primary" type="button" data-copy-referral hidden>Copy invitation</button><a class="referral-details-link" href="https://docs.google.com/forms/d/e/1FAIpQLScvcPgIQBKiv7iKn_6qZiruPIOeQ464HQEsWTzH6ri8QJT2MA/viewform" target="_blank" rel="noopener">View application form</a></div>
+  <p class="referral-copy-status" data-referral-status role="status" aria-live="polite"></p>
+ </div>
+ <p class="referral-dialog-conditions"><strong>When you receive your credit</strong><span>Your <b>R1,000 school-fee credit</b> is applied after the referred learner successfully completes <b>three paid months</b>, provided your family’s account is <b>in good standing</b>.</span></p>
+</dialog>
 </main><footer class="footer" id="shared-footer">
   <div class="wrap">
     <div class="footer__grid">
@@ -357,6 +379,7 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
           <li><button type="button" class="footer-action" data-open-fees aria-controls="fees-dialog" aria-haspopup="dialog">View fees</button></li>
           <li><a href="https://calendar.app.google/rQCZKfAzNZM5TZcx9" target="_blank" rel="noopener" data-appointment>Make an appointment</a></li>
           <li><a href="admissions.html#application">How to apply</a></li>
+          <li><a href="/#parent-referrals">Parent referral programme</a></li>
           <li><a href="mailto:accounts@eduplanet.co.za">accounts@eduplanet.co.za</a></li>
         </ul>
       </div>
@@ -379,4 +402,4 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
       <span>EMIS 200100266  ·  Exam centre 4342022  ·  Reg 2016/040404/07</span>
     </div>
   </div>
-</footer><script src="assets/js/main.js?v=1536471fca" defer></script><script src="preview.js?v=e9f47c866a" defer></script><script src="focused.js?v=631a6d40e5" defer></script><script src="enrolment.js?v=8db7362f40" defer></script></body></html>
+</footer><script src="assets/js/main.js?v=1536471fca" defer></script><script src="preview.js?v=e9f47c866a" defer></script><script src="focused.js?v=631a6d40e5" defer></script><script src="enrolment.js?v=8b30767987" defer></script></body></html>

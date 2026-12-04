@@ -186,9 +186,9 @@
 .selected-grade-inclusions dd a:hover { color:#07355c; }
 .selected-grade-inclusions dd a:focus-visible { outline:3px solid #8ac7ee; outline-offset:4px; border-radius:2px; }
 /* A year-specific promotion remains visible for families comparing grades. */
-.fee-aftercare-benefit { margin:18px 0; padding:18px 20px; background:#e8f5ed; border:1px solid #a8d1b7; border-left:5px solid #297143; border-radius:7px; color:#174c2e; }
-.fee-aftercare-benefit h3 { margin:0 0 8px; color:#174c2e; font-size:1.25rem; line-height:1.35; }
-.fee-aftercare-benefit p { margin:0; color:#245a39; font-size:1rem; line-height:1.5; }
+.fee-aftercare-benefit { margin:18px 0; padding:18px 20px; background:#ffda63; border:1px solid #d6ab36; border-left:5px solid #a47b10; border-radius:7px; color:#102d46; }
+.fee-aftercare-benefit h3 { margin:0 0 10px; color:#102d46; font-size:1.25rem; line-height:1.25; }
+.fee-aftercare-benefit p { margin:0; color:#18394f; font-size:1rem; line-height:1.5; }
 .stationery-payment { margin:12px 0 24px; padding:0 0 20px; border-block:1px solid #cbdfea; }
 .stationery-payment p { overflow-wrap:anywhere; }
 .fees-dialog .fee-payment-note { font-size:.875rem; margin:16px 0; }
@@ -279,4 +279,82 @@
 @media(max-width:480px) {
  .fee-scholarship-offer>summary { padding:18px; }
  .financial-support-body { padding:0 18px 20px; }
+}
+
+/* Put the free-aftercare benefit in the first view of the school and phase. */
+.aftercare-announcement { background:#ffda63; color:#102d46; border-bottom:2px solid #d6ab36; }
+.aftercare-announcement__inner { display:flex; align-items:center; justify-content:space-between; gap:24px; padding-block:22px; }
+.focused-preview .aftercare-announcement h2 { margin:0 0 6px; max-width:none; font-size:clamp(1.4rem,2.4vw,2rem); line-height:1.25; color:#102d46; letter-spacing:-.025em; }
+.aftercare-announcement h2 strong { font-weight:800; }
+.aftercare-announcement p { margin:0; font-size:1rem; line-height:1.5; color:#18394f; }
+.aftercare-announcement .aftercare-announcement__action { background:#103d64; border-color:#103d64; color:#fff; flex:none; white-space:normal; text-align:center; }
+.aftercare-announcement .aftercare-announcement__action:hover { background:#072b4b; border-color:#072b4b; }
+.aftercare-announcement .aftercare-announcement__action:focus-visible { outline:3px solid #103d64; outline-offset:4px; }
+.aftercare-free { display:block; font-size:clamp(1.65rem,4vw,2rem); font-weight:800; letter-spacing:-.025em; }
+.aftercare-grades { display:block; margin-top:6px; font-size:1rem; font-weight:700; }
+.foundation-aftercare-spotlight { margin:22px 0 0; }
+@media(max-width:760px) {
+ .aftercare-announcement__inner { flex-wrap:wrap; gap:14px; padding-block:18px; }
+ .aftercare-announcement .aftercare-announcement__action { padding:11px 18px; min-height:44px; }
+}
+@media(max-width:480px) {
+ .focused-preview .aftercare-announcement h2 { font-size:1.5rem; }
+ .aftercare-announcement p { font-size:.9375rem; }
+}
+/* Leave room for the announcement while keeping the main actions in view. */
+.focused-preview .parent-hero { min-height:max(560px,calc(100svh - var(--header-height) - 120px)); }
+@media(max-width:480px) { .focused-preview .parent-hero { min-height:0; } }
+
+/* Parent referrals: one reward, two actions, and the conditions in view. */
+.referral-section,.application-referral-note { scroll-margin-top:calc(var(--header-height) + 24px); }
+.referral-feature { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); border:1px solid #bad5e5; border-radius:10px; overflow:hidden; background:#eef5fa; }
+.referral-feature__offer,.referral-feature__process { padding:clamp(24px,4vw,40px); }
+.referral-feature__process { align-content:center; border-left:1px solid #cddfeb; }
+.referral-feature .referral-eyebrow { margin:0 0 14px; color:var(--brand); font-size:.875rem; font-weight:750; }
+.focused-preview .referral-feature h2 { margin:0 0 12px; font-size:clamp(2rem,4vw,3rem); color:#103d64; }
+.referral-feature .referral-offer-line { display:grid; gap:8px; margin:0; color:#103d64; font-size:clamp(1.15rem,2vw,1.4rem); line-height:1.4; }
+.referral-offer-line strong { font-size:clamp(2.75rem,5vw,4rem); font-weight:800; letter-spacing:-.04em; line-height:1.1; }
+.referral-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px 22px; margin-top:22px; }
+.referral-actions .btn { width:auto; }
+.referral-details-link { display:inline-flex; align-items:center; min-height:44px; color:var(--brand); font-size:1rem; font-weight:650; text-underline-offset:4px; }
+.referral-process-title { margin:0 0 20px; color:#103d64; font-size:1.25rem; }
+.referral-howto { padding-left:22px; margin:0; color:var(--text-muted); font-size:1rem; line-height:1.6; }
+.referral-howto li { padding-left:6px; }
+.referral-howto li+li { margin-top:14px; }
+.referral-howto li::marker { color:#103d64; font-weight:750; }
+.referral-howto strong { color:#103d64; font-weight:650; }
+.referral-howto b { color:#103d64; font-weight:650; }
+.referral-feature .referral-conditions { grid-column:1/-1; margin:0; padding:20px clamp(24px,4vw,40px); border-top:1px solid #cddfeb; background:#e3eff7; font-size:1rem; line-height:1.6; color:var(--text-muted); }
+.referral-conditions>strong,.referral-dialog-conditions>strong { display:block; margin-bottom:6px; color:#103d64; }
+.referral-conditions b,.referral-dialog-conditions b { color:#103d64; font-weight:650; }
+.fee-referral-offer>summary small { display:block; margin-top:5px; font-size:.875rem; font-weight:400; line-height:1.5; }
+.referral-dialog-conditions { background:#edf5fa; padding:16px 18px; border-radius:5px; font-size:1rem; line-height:1.6; }
+.referral-copy-status { color:var(--brand); font-size:.9375rem; line-height:1.5; margin:12px 0 0; }
+.referral-copy-status:empty { display:none; }
+#referral-composer-description { margin:0 0 20px; font-size:1rem; }
+.referral-composer-fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.referral-composer-fields label,.referral-message-preview label { display:block; color:#103d64; font-size:1rem; font-weight:650; margin-bottom:8px; }
+.referral-composer-fields input,.referral-message-preview textarea { width:100%; min-width:0; padding:11px 12px; border:1px solid #aabfce; border-radius:5px; color:var(--text); background:#fff; font:inherit; font-size:1rem; line-height:1.5; }
+.referral-composer-fields input { min-height:48px; }
+.referral-message-preview textarea { resize:vertical; overflow-wrap:anywhere; }
+.referral-composer-fields input:focus-visible,.referral-message-preview textarea:focus-visible { outline:3px solid #8ac7ee; outline-offset:2px; }
+.referral-composer-note { font-size:.875rem; line-height:1.5; color:var(--text-muted); margin:12px 0 20px; }
+.referral-programme-dialog .referral-dialog-conditions { margin:24px 0 0; }
+.referral-share [hidden],.referral-actions [hidden] { display:none!important; }
+.referral-noscript { font-size:1rem; line-height:1.6; }
+.application-referral-note { margin-top:24px; padding:20px 22px; background:#edf5fa; border-left:4px solid var(--brand); border-radius:5px; }
+.enrolment-page .application-referral-note h3 { margin:0 0 10px; font-size:1.125rem; color:#103d64; }
+.enrolment-page .application-referral-note p { margin:0 0 12px; font-size:1rem; }
+.application-referral-note a { font-size:1rem; font-weight:650; text-underline-offset:3px; }
+@media(max-width:760px) {
+ .referral-feature { grid-template-columns:1fr; }
+ .referral-feature__offer { padding-bottom:20px; }
+ .referral-feature__process { border-left:0; padding-top:8px; }
+ .referral-process-title { margin-bottom:16px; }
+ .referral-howto li+li { margin-top:14px; }
+}
+@media(max-width:480px) {
+ .referral-actions { align-items:flex-start; flex-direction:column; gap:6px; }
+ .referral-composer-fields { grid-template-columns:1fr; }
+ .referral-actions .btn { width:100%; text-align:center; justify-content:center; white-space:normal; }
 }

@@ -49,3 +49,16 @@ Reports, tools, original source media and local `output/` and `tmp/` drafts are 
 ## Before pushing this release
 
 Commit the generated root pages, search files, Vercel configuration and all changed/new source/check files together. The local changes have not been committed or pushed by this implementation. The existing GitHub Pages workflow checks the generated public files before uploading. Vercel serves the production domain; verify its connected repository/branch in the hosting dashboard, then confirm the real domain receives this release. After publication, test the permanent redirects, page indexing settings and sitemap, then submit the sitemap in Search Console. Search Console exports and Google Business Profile work remain account-side tasks.
+
+
+## Parent referral programme
+
+The homepage leads with the R1,000 fee credit and shows two short referral steps, with the qualifying conditions in one compact note; the shared fee popup explains attribution inside the referral disclosure without requiring a second popup. Admissions Step 1 includes a visible referral instruction beside the application actions. The footer links directly to the homepage programme. The reward is a school-fee credit after the referred learner successfully completes three paid months, provided the referring family's account is in good standing. These are the owner-supplied conditions; the website adds no expiry, automatic entitlement, referral cap or per-learner multiplier.
+
+Referral attribution is collected as an optional short-answer question on the existing Google application form: **Who referred you to EduPlanet?** Help: “If a current parent referred you, enter their name and mobile number. Otherwise leave blank.” Google Forms stores that answer alongside the applicant's other responses. There is no separate referral registration, website contact database, payment integration or automated credit. The school confirms the referring parent’s identity. Name plus mobile number helps the school distinguish parents with similar names.
+
+**Owner to complete:** the school owner will add the referral question manually. The local website copy previews the intended flow, but does not add a question to the external application form. Before launch, complete and verify the setup in `../parent-referrals/README.md`. Keep the current application destination; do not replace the application with a second lead form.
+
+This programme is prepared in the local preview. No hosting deployment or parent announcement has been made.
+
+Prepare invitation opens a local composer for the referring parent's name and mobile number. Its preview includes those details and the existing application URL. Copy requires a name and a phone containing 10–15 digits; this checks formatting, not identity. Details remain in the page DOM and are not persisted, added to URLs, submitted or sent. No form submission endpoint is added. If clipboard access is unavailable or denied, the completed message is selected for manual copying. The homepage offers a direct application-form link without JavaScript. Copying does not register a referral; the applicant's submitted answer is the record.
