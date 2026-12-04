@@ -21,13 +21,13 @@ Do not run the historical `tools/build_pages.py`; it generates an older website.
 ## Parent actions
 
 - Every Apply now link opens the existing school Google application form directly.
-- View fees opens the current page’s grade-fee popup. There is no contact gate. Only the selected grade is remembered in session storage; no contact details are stored there.
+- View fees opens the current page’s grade-fee popup. There is no contact gate. Only the selected grade is remembered in session storage; no contact details are stored there. Its WhatsApp action includes the selected grade and 2027 intake in the prepared enquiry; clearing the grade restores the general enquiry.
 - Full benefits remain visible on Admissions. The fee popup leads with tuition and separates the monthly inclusions charge, complete monthly total and registration. Click the inclusions amount for grade-specific estimated benefits. Additional arrangements links to the optional Grade 4–12 stationery offer and PDF checklists. Aftercare is free for Grades R–1 and R650/month for Grades 2–12.
-- Make an appointment links open the owner-supplied Google Calendar booking page in a new tab. They work directly in HTML, including without JavaScript; `VISIT_CALENDAR_URL` stores the same link. Parents choose a time and complete their booking on Google Calendar. Phone, WhatsApp and email remain available for help.
+- The homepage banner offers Book a school visit alongside View fees; phase exploration remains available below. Booking links open the owner-supplied Google Calendar booking page in a new tab. They work directly in HTML, including without JavaScript; `VISIT_CALENDAR_URL` stores the same link. Parents choose a time and complete their booking on Google Calendar. Phone, WhatsApp and email remain available for help.
 - Step 1 links Download the PDF form directly to the owner-supplied Google Drive PDF. The viewer opens in a new tab and offers download and print, including without signing in. `APPLICATION_PDF_URL` stores the same link.
 - Register interest opens the supplied Google sponsorship form in a new tab. No scholarship contact details are collected or emailed by this website. Response collection and any email notifications are managed in the Google Form. `SCHOLARSHIP_FORM_URL` stores the link.
 
-The application deadline and late-application notice are manually editable in `enrolment-config.json`. The current deadline is 30 November 2026.
+The application status and late-application notice are manually editable in `enrolment-config.json`. The current notice says 2027 applications are still open, with late applications considered case by case, subject to grade availability. The stationery pre-order deadline is separate.
 
 ## Hosting preparation
 

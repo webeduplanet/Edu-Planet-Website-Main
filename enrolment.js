@@ -1,5 +1,6 @@
 (async function(){'use strict';
 const dialog=document.getElementById('fees-dialog'),gradeSelect=document.getElementById('fee-grade-select');
+const whatsappLink=document.querySelector('[data-fees-whatsapp]'),whatsappDefault=whatsappLink?.href;
 let config;
 const ready=fetch('enrolment-config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>config=data).catch(()=>null);
 function updateFeeGrade(){
@@ -13,6 +14,13 @@ function updateFeeGrade(){
  const inclusionsValue=document.querySelector('#fee-inclusions [data-inclusions-grade="'+gradeSelect.value+'"] .inclusions-value-total dd')?.textContent;
  for(const label of document.querySelectorAll('[data-inclusions-value]'))label.textContent=inclusionsValue?'(Valued at '+inclusionsValue+')':'';
  document.getElementById('inclusions-grade-empty').hidden=Boolean(group);
+ // Keep the HTML enquiry as a fallback; use the selected grade only in the fee popup.
+ if(whatsappLink){
+  const destination=new URL(whatsappDefault);
+  if(group)destination.searchParams.set('text',"Hello EduPlanet, I'm interested in "+option.textContent+" for 2027. Please could you assist with enrolment?");
+  whatsappLink.href=destination.href;
+ }
+
 }
 gradeSelect.addEventListener('change',()=>{updateFeeGrade();try{sessionStorage.setItem('eduplanet-fee-grade',gradeSelect.value);}catch{}});
 try{const saved=sessionStorage.getItem('eduplanet-fee-grade');if(saved&&['R',...Array.from({length:12},(_,i)=>String(i+1))].includes(saved))gradeSelect.value=saved;}catch{}
