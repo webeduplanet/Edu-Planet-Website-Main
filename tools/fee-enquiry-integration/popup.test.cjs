@@ -6,7 +6,7 @@ const script=fs.readFileSync(require('node:path').join(__dirname,'../publish-foc
 async function browser(reply,options={}){
  const ids=['fees-dialog','fee-grade-select','inclusions-grade-empty','fee-aftercare-benefit','fee-discounts','fee-grade-heading','fee-grade-empty','fee-next-actions','fee-scholarship-offer'];
  const nodes=Object.fromEntries(ids.map(id=>[id,{id,open:false,hidden:false,value:'',listeners:{},addEventListener(t,fn){this.listeners[t]=fn;},showModal(){this.open=true;},close(){this.open=false;this.listeners.close?.();}}]));
- const select=nodes['fee-grade-select'];select.options=[{value:'',textContent:'Select a grade',dataset:{}},{value:'12',textContent:'Grade 12',dataset:{feeGroup:'6'}}];
+ const select=nodes['fee-grade-select'];select.options=[{value:'',textContent:'Select a grade',dataset:{}},...['RR','R'].map(value=>({value,textContent:'Grade '+value,dataset:{feeGroup:'0'}})),{value:'1',textContent:'Grade 1',dataset:{feeGroup:'1'}},{value:'2',textContent:'Grade 2',dataset:{feeGroup:'1'}},{value:'12',textContent:'Grade 12',dataset:{feeGroup:'6'}}];
  Object.defineProperty(select,'selectedIndex',{get(){return this.options.findIndex(option=>option.value===this.value);}});
  const session=new Map(options.savedGrade?[['eduplanet-fee-grade',options.savedGrade]]:[]);
  const nav={classList:{contains(){return Boolean(options.menuOpen);},remove(){options.menuOpen=false;}}};
@@ -45,5 +45,26 @@ test('fee popup actions stay visible before and after grade selection',async()=>
   select.value=grade;
   select.listeners.change();
   assert.equal(actions.hidden,false);
+ }
+});
+
+test('Grade RR restores its matching Grade R fees and free aftercare',async()=>{
+ const b=await browser(undefined,{savedGrade:'RR'}),select=b.nodes['fee-grade-select'];
+ assert.equal(select.value,'RR');
+ assert.equal(b.nodes['fee-grade-heading'].textContent,'Monthly fees for Grade RR');
+ const rrPanels=b.panels.map(panel=>!panel.hidden);
+ for(const grade of ['R','RR']){
+  select.value=grade;select.listeners.change();
+  assert.deepEqual(b.panels.map(panel=>!panel.hidden),rrPanels);
+  assert.equal(b.nodes['fee-aftercare-benefit'].hidden,false);
+ }
+ b.openFees();b.nodes['fees-dialog'].close();b.openFees();
+ assert.equal(select.value,'RR');assert.equal(b.session.get('eduplanet-fee-grade'),'RR');
+});
+test('free aftercare applies only to Grades RR, R and 1',async()=>{
+ const b=await browser(),select=b.nodes['fee-grade-select'];
+ for(const grade of ['RR','R','1','2','12','']){
+  select.value=grade;select.listeners.change();
+  assert.equal(b.nodes['fee-aftercare-benefit'].hidden,!['RR','R','1',''].includes(grade));
  }
 });

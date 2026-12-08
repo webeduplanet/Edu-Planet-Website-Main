@@ -41,7 +41,7 @@ function updateFeeGrade(){
  for(const panel of document.querySelectorAll('[data-fee-group-panel]'))panel.hidden=panel.dataset.feeGroupPanel!==group;
  const heading=document.getElementById('fee-grade-heading');heading.hidden=!group;heading.textContent=group?'Monthly fees for '+option.textContent:'';
  document.getElementById('fee-grade-empty').hidden=Boolean(group);
- document.getElementById('fee-aftercare-benefit').hidden=Boolean(group)&&!['R','1'].includes(gradeSelect.value);
+ document.getElementById('fee-aftercare-benefit').hidden=Boolean(group)&&!['RR','R','1'].includes(gradeSelect.value);
  for(const panel of document.querySelectorAll('[data-inclusions-grade]'))panel.hidden=panel.dataset.inclusionsGrade!==gradeSelect.value;
  // Reuse the selected breakdown total so its estimate and the fee summary agree.
  const inclusionsValue=document.querySelector('#fee-inclusions [data-inclusions-grade="'+gradeSelect.value+'"] .inclusions-value-total dd')?.textContent;
@@ -56,7 +56,7 @@ function updateFeeGrade(){
 
 }
 gradeSelect.addEventListener('change',()=>{updateFeeGrade();try{sessionStorage.setItem('eduplanet-fee-grade',gradeSelect.value);}catch{}});
-try{const saved=sessionStorage.getItem('eduplanet-fee-grade');if(saved&&['R',...Array.from({length:12},(_,i)=>String(i+1))].includes(saved))gradeSelect.value=saved;}catch{}
+try{const saved=sessionStorage.getItem('eduplanet-fee-grade');if(saved&&['RR','R',...Array.from({length:12},(_,i)=>String(i+1))].includes(saved))gradeSelect.value=saved;}catch{}
 updateFeeGrade();
 let feesFromMenu=false;
 function openFees(event){
@@ -77,7 +77,11 @@ await ready;if(!config)return;
 const deadline=document.getElementById('deadline-notice'),late=document.getElementById('late-application-notice');if(deadline)deadline.textContent=config.deadlineNotice;if(late)late.textContent=config.lateApplicationNotice;
 // Every action has a usable HTML fallback; only replace it when an approved URL exists.
 for(const [key,selector,label] of [['VISIT_CALENDAR_URL','[data-appointment]','Make an appointment'],['APPLICATION_PDF_URL','[data-application-pdf]','Download the PDF form'],['SCHOLARSHIP_FORM_URL','[data-scholarship-form]','Register interest']]){
- let destination;try{const parsed=new URL(config.links?.[key]);if(parsed.protocol==='https:')destination=parsed.href;}catch{}
+ let destination;try{
+  const value=config.links?.[key];if(typeof value!=='string'||!value.trim())continue;
+  const parsed=key==='APPLICATION_PDF_URL'?new URL(value,location.href):new URL(value);
+  if(parsed.protocol==='https:'||(key==='APPLICATION_PDF_URL'&&parsed.protocol==='http:'&&parsed.origin===new URL(location.href).origin))destination=parsed.href;
+ }catch{}
  if(destination)for(const control of document.querySelectorAll(selector)){
   let link=control;
   if(control.tagName==='BUTTON'){link=document.createElement('a');link.className=control.className;link.textContent=label;control.replaceWith(link);}

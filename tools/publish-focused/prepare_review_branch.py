@@ -12,14 +12,14 @@ ORIGIN='https://www.eduplanet.co.za'
 IDENTITY=json.loads((SOURCE/'site-identity.json').read_text())
 assert IDENTITY['url']==ORIGIN
 META={
- 'index.html':('EduPlanet Independent School | Grade R–12 in Gqeberha','A Christian independent school in Struandale, Gqeberha. Explore small classes, learner support, Grade R–12 phases, 2027 fees and applications.'),
+ 'index.html':('EduPlanet Independent School | Grade RR–12 in Gqeberha','A Christian independent school in Struandale, Gqeberha. Explore small classes, learner support, Grade RR–12 phases, 2027 fees and applications.'),
  'about.html':('Our Christian Vision, Mission & Values | EduPlanet','Discover EduPlanet’s Christian vision, mission and values, and how faith, character and service shape our school community.'),
- 'academics.html':('Academics & Learner Support | EduPlanet','Explore EduPlanet’s CAPS curriculum, small classes, free extra classes, learner support and technology education from Grade R to Grade 12.'),
+ 'academics.html':('Academics & Learner Support | EduPlanet','Explore EduPlanet’s early learning, CAPS curriculum, small classes, free extra classes, learner support and technology education.'),
  'admissions.html':('Admissions & 2027 School Fees | EduPlanet','View EduPlanet’s 2027 fees and included benefits. Apply online, request a school visit and understand the three steps to enrolment.'),
  'school-life.html':('Sport, Activities & School Life | EduPlanet','Discover soccer, netball, creative learning and Christian service at EduPlanet Independent School in Gqeberha.'),
  'contact.html':('Contact & School Visit Bookings | EduPlanet','Book a school visit or contact EduPlanet about applications. Find our phone, WhatsApp, office hours and directions to Struandale, Gqeberha.'),
  'careers.html':('Teaching & Administration Careers | EduPlanet','Apply for teaching or administration roles at EduPlanet Independent School in Gqeberha. Apply online or email your CV to the careers team.'),
- 'early-years.html':('Foundation Phase, Grades R–3 | EduPlanet','A caring start to school through stories, play, early literacy and numeracy. Explore EduPlanet’s Foundation Phase, support and 2027 fees.'),
+ 'early-years.html':('Foundation Phase, Grades RR–3 | EduPlanet','A caring start to school through stories, play, early literacy and numeracy. Explore EduPlanet’s Foundation Phase, support and 2027 fees.'),
  'intermediate.html':('Intermediate Phase, Grades 4–6 | EduPlanet','Explore broader subjects, growing independence and academic support in EduPlanet’s Intermediate Phase. View 2027 fees and apply online.'),
  'senior.html':('Senior Phase, Grades 7–9 | EduPlanet','Explore EduPlanet’s Senior Phase: a broad curriculum, healthy discipline, learner support and guidance towards Grade 10 subject choices.'),
  'matric.html':('FET Phase, Grades 10–12 | EduPlanet','Explore EduPlanet’s FET subjects, free extra classes, practical technology and career guidance. View 2027 fees and apply for Grades 10–12.'),
@@ -108,7 +108,7 @@ for file in ['focused.css','focused.js','preview.css','preview.js','enrolment.cs
  shutil.copy2(SOURCE/file,REPO/file)
 shutil.copytree(SOURCE/'photos',REPO/'photos',dirs_exist_ok=True)
 assert all(('noindex, nofollow' in (REPO/p).read_text())==args.preview for p in PAGES)
-assert all(not re.search(r'\bRR\b',(REPO/p).read_text()) for p in PAGES)
+assert all('value="RR" data-fee-group="0">Grade RR</option>' in (REPO/p).read_text() for p in PAGES)
 urls=[ORIGIN+('/' if p=='index.html' else '/'+p) for p in PAGES]
 (REPO/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)+'</urlset>\n')
 (REPO/'robots.txt').write_text('User-agent: *\n'+('Disallow: /\n' if args.preview else 'Allow: /\nDisallow: /tools/\nDisallow: /reports/\nDisallow: /output/\nDisallow: /tmp/\n')+'\nSitemap: '+ORIGIN+'/sitemap.xml\n')

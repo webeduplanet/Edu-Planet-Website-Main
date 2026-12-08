@@ -1,6 +1,6 @@
 # EduPlanet website sources and release preparation
 
-The Grade R–12 website is at the repository root. Its durable editing sources are in `reviewed-source/`. The 20–21 October UX and SEO improvements are prepared locally; no deployment is implied by editing or rebuilding these files.
+The Grade RR–12 website is at the repository root. Its durable editing sources are in `reviewed-source/`. The 20–21 October UX and SEO improvements are prepared locally; no deployment is implied by editing or rebuilding these files.
 
 ## Editing
 
@@ -16,28 +16,36 @@ node --test tools/fee-enquiry-integration/popup.test.cjs
 
 The default build prepares production metadata, distinct descriptions, canonical URLs, School/WebSite/WebPage and breadcrumb structured data, a sitemap, robots.txt and a helpful 404 page. School details live in `reviewed-source/site-identity.json`; only verified details and profiles should be added. It does not publish anything. For a separate private review deployment, use `--preview` on both Python commands; that mode excludes the review from indexing. Rebuild without `--preview` before public deployment. The check is also run by the existing GitHub Pages workflow.
 
+For a local preview, serve this complete checkout directly:
+
+```text
+python3 -B tools/publish-focused/serve_preview.py
+```
+
+The helper checks pages and local assets before starting, binds only to `127.0.0.1:8001`, and sends `Cache-Control: no-store`. It always serves the repository containing the helper; do not use a partial or disposable `/tmp` copy, whose missing styles, fonts, scripts or media can leave the page unstyled. Stop the server before starting another on the same port. Nothing is published by this command.
+
 Do not run the historical `tools/build_pages.py`; it generates an older website. The latest owner edit, “Select your child’s phase”, is retained on Academics.
 
 ## Parent actions
 
 - Every Apply now link opens the existing school Google application form directly.
 - View fees opens the current page’s grade-fee popup. There is no contact gate. Only the selected grade is remembered in session storage; no contact details are stored there. Its WhatsApp action includes the selected grade and 2027 intake in the prepared enquiry; clearing the grade restores the general enquiry.
-- Full benefits remain visible on Admissions. The fee popup leads with tuition and separates the monthly inclusions charge, complete monthly total and registration. Click the inclusions amount for grade-specific estimated benefits. Additional arrangements links to the optional Grade 4–12 stationery offer and PDF checklists. Aftercare is free for Grades R–1 and R650/month for Grades 2–12.
+- Full benefits remain visible on Admissions. The fee popup leads with tuition and separates the monthly inclusions charge, complete monthly total and registration. Click the inclusions amount for grade-specific estimated benefits. Additional arrangements links to the optional Grade 4–12 stationery offer and PDF checklists. Aftercare is free for Grades RR–1 and R650/month for Grades 2–12.
 - The homepage banner offers Book a school visit alongside View fees; phase exploration remains available below. Booking links open the owner-supplied Google Calendar booking page in a new tab. They work directly in HTML, including without JavaScript; `VISIT_CALENDAR_URL` stores the same link. Parents choose a time and complete their booking on Google Calendar. Phone, WhatsApp and email remain available for help.
-- Step 1 links Download the PDF form directly to the owner-supplied Google Drive PDF. The viewer opens in a new tab and offers download and print, including without signing in. `APPLICATION_PDF_URL` stores the same link.
+- Step 1 and the Admissions FAQ download the owner-supplied application PDF from `assets/docs/application-form.pdf`. The exact supplied file is copied unchanged and downloaded as `EduPlanet-Application-Form.pdf`; no Google sign-in is needed. `APPLICATION_PDF_URL` stores the same local asset path.
 - Register interest opens the supplied Google sponsorship form in a new tab. No scholarship contact details are collected or emailed by this website. Response collection and any email notifications are managed in the Google Form. `SCHOLARSHIP_FORM_URL` stores the link.
 
 The application status and late-application notice are manually editable in `enrolment-config.json`. The current notice says 2027 applications are still open, with late applications considered case by case, subject to grade availability. The stationery pre-order deadline is separate.
 
 ## Hosting preparation
 
-`vercel.json` includes 27 permanent redirects: 23 old school routes, two former sitemap addresses, `/index.html` to the canonical homepage, and the specific old 2024 application PDF to the supplied current Drive PDF. The old Grade 8–9 GET page now leads to Senior Phase. Facilities and uniform guidance use existing approved information; Important Documents leads to the application/downloads section. Old routes are normalised without trailing slashes. The redirect destinations and fragments have been checked locally; Vercel routing itself needs a deployed preview/production check. The Python preview server and GitHub Pages do not apply `vercel.json` redirects. No blanket catch-all redirect is used.
+`vercel.json` includes 27 permanent redirects: 23 old school routes, two former sitemap addresses, `/index.html` to the canonical homepage, and the specific old 2024 application PDF to the current school-hosted PDF. The old Grade 8–9 GET page now leads to Senior Phase. Facilities and uniform guidance use existing approved information; Important Documents leads to the application/downloads section. Old routes are normalised without trailing slashes. The redirect destinations and fragments have been checked locally; Vercel routing itself needs a deployed preview/production check. The Python preview server and GitHub Pages do not apply `vercel.json` redirects. No blanket catch-all redirect is used.
 
 Reports, tools, original source media and local `output/` and `tmp/` drafts are excluded from both publishing paths. The custom 404 page should retain an actual 404 status when the host serves a missing address.
 
 ## Still needed from the school or account owner
 
-1. Edit the Google Form: remove Grade RR; review its title, duplicate contact questions, academic-support wording, optional marketing questions, second page and confirmation. Website access alone does not grant editor access to that form.
+1. Edit the Google Form: ensure Grade RR is included in the grade choices; review its title, duplicate contact questions, academic-support wording, optional marketing questions, second page and confirmation. Website access alone does not grant editor access to that form.
 2. The current application PDF and booking calendar have both been supplied and connected. Keep these destinations current in the source configuration and matching HTML links.
 3. Confirm aftercare hours and availability, phase entry requirements, document checklist, subject combinations and examination-board details before publishing additional specifics.
 4. Supply approved current results, staff credentials, parent testimonials and relevant reels before adding new evidence or claims.

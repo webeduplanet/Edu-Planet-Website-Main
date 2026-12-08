@@ -61,8 +61,10 @@ def check(preview=False):
         require(sum(tag == 'h1' for tag, attrs in page.nodes) == 1, f'{name}: requires one h1')
         for link in page.links:
             target_exists(name, link)
-        require(not re.search(r'\bRR\b|\[[A-Z_]+_URL\]|/focused/', text), f'{name}: stale grade, token or preview URL')
+        require(not re.search(r'\[[A-Z_]+_URL\]|/focused/', text), f'{name}: unresolved token or preview URL')
         require('fees-dialog' in page.ids, f'{name}: shared fee dialog missing')
+        require(any(tag == 'option' and attrs.get('value') == 'RR' and attrs.get('data-fee-group') == '0' for tag, attrs in page.nodes), f'{name}: Grade RR must share Grade R fees')
+        require('Grades R–1' not in text, f'{name}: aftercare must include Grades RR–1')
         require('scholarship-dialog' not in page.ids and 'scholarship-interest-form' not in page.ids, f'{name}: old scholarship email popup must be removed')
         require(not any('data-enrolment-link' in attrs for tag, attrs in page.nodes), f'{name}: unresolved action control')
         for tag, attrs in page.nodes:
@@ -114,7 +116,7 @@ def check(preview=False):
                 require('data-open-dialog="fee-inclusions"' in panel, f'{name}: inclusions fee must open breakdown')
         require('stationery-offer' in page.ids and 'fee-inclusions' in page.ids, f'{name}: fee detail dialogs missing')
         require(set(re.findall(r'data-inclusions-grade="([^"]+)"', text)) == set(fee_schedule['inclusionsByGrade']), f'{name}: incomplete grade inclusions')
-        require('<dt>Grades R–1</dt><dd>FREE</dd>' in text and '<dt>Grades 2–12</dt><dd>R650/month</dd>' in text, f'{name}: confirmed aftercare prices missing')
+        require('<dt>Grades RR–1</dt><dd>FREE</dd>' in text and '<dt>Grades 2–12</dt><dd>R650/month</dd>' in text, f'{name}: confirmed aftercare prices missing')
         require('aria-label="Register interest in scholarships or financial aid"' in text and 'Scholarships &amp; financial aid' in text, f'{name}: scholarship interest action missing')
         if name != '404.html':
             robots = [attrs.get('content', '') for tag, attrs in page.nodes if tag == 'meta' and attrs.get('name') == 'robots']
@@ -167,12 +169,19 @@ def check(preview=False):
     require('/parent-testimonials' not in route_map, 'Parent testimonials need approved content before a redirect is added')
     require(route_map.get('/index.html') == '/', 'Old index.html URL must redirect to the canonical homepage')
     old_pdf = '/wp-content/uploads/2023/08/Eduplanet-Application-Form-2024.pdf'
-    require(route_map.get(old_pdf) == links['APPLICATION_PDF_URL'], 'Old application PDF must lead to the supplied current PDF')
+    pdf_url = links['APPLICATION_PDF_URL']
+    pdf_redirect = pdf_url if urlsplit(pdf_url).scheme else '/' + pdf_url.lstrip('/')
+    require(route_map.get(old_pdf) == pdf_redirect, 'Old application PDF must lead to the supplied current PDF')
     require(route_map.get('/get') == '/senior.html', 'Old Grade 8-9 GET page must lead to Senior Phase')
     for source, fragment in [('/facilities', '#facilities'), ('/important-documents', '#downloads'), ('/uniform', '#uniform')]:
         require(route_map.get(source, '').endswith(fragment), f'{source}: relevant replacement section missing')
     pdf_controls = [attrs for tag, attrs in pages['admissions.html'].nodes if 'data-application-pdf' in attrs]
-    require(len(pdf_controls) == 1 and pdf_controls[0].get('href') == links['APPLICATION_PDF_URL'], 'Application PDF link must use the supplied Drive file')
+    require(len(pdf_controls) == 1 and pdf_controls[0].get('href') == links['APPLICATION_PDF_URL'], 'Application PDF link must use the supplied current file')
+    if not urlsplit(pdf_url).scheme:
+        pdf_file = ROOT / pdf_url.lstrip('/')
+        require(pdf_file.is_file() and pdf_file.read_bytes().startswith(b'%PDF-'), 'Application PDF asset missing or invalid')
+        pdf_links = [attrs for tag, attrs in pages['admissions.html'].nodes if tag == 'a' and attrs.get('href') == pdf_url]
+        require(len(pdf_links) == 2 and all('download' in attrs for attrs in pdf_links), 'Both PDF actions must download the current application form')
     require('noindex' in texts['404.html'] and 'application/ld+json' not in texts['404.html'], '404 must remain unindexed with no copied Contact schema')
     for private in ('output', 'tmp', 'reports', 'tools'):
         require(private + '/' in (ROOT / '.vercelignore').read_text(), f'Vercel must exclude {private}')

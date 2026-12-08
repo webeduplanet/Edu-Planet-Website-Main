@@ -2,11 +2,11 @@
   "status": "UX and SEO improvements prepared locally; awaiting owner commit/push and production deployment",
   "source": "Reviewed focused local preview",
   "pages": 10,
-  "gradeRange": "R\u201312",
+  "gradeRange": "RR\u201312",
   "applicationFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLScvcPgIQBKiv7iKn_6qZiruPIOeQ464HQEsWTzH6ri8QJT2MA/viewform",
   "applicationFormChecked": "Existing live form responded successfully on 20 October 2026",
   "unresolved": [
-    "Google Form still needs owner/editor changes, including removal of Grade RR.",
+    "Google Form still needs owner/editor changes, including ensuring Grade RR is available.",
     "Confirm intended-parent access and response/notification settings for the supplied sponsorship Google Form.",
     "Verified results, credentials, parent quotes, phase practical details and reels must be supplied before adding new claims.",
     "Analytics account not configured.",
@@ -19,8 +19,8 @@
   ],
   "branch": "main (local uncommitted improvements)",
   "preparedOn": "2026-10-21",
-  "applicationPdfUrl": "https://drive.google.com/file/d/1VNhCtmf2qK9WhQM9tGySzwZwashXaS5p/view?usp=sharing",
-  "applicationPdfChecked": "Opened without sign-in; download and print controls available on 20 October 2026",
+  "applicationPdfUrl": "assets/docs/application-form.pdf",
+  "applicationPdfChecked": "Owner-supplied Application Form.pdf copied unchanged on 7 December 2026; local file integrity and download actions checked. Nothing published.",
   "seo": {
     "publicPages": 10,
     "indexableRelease": true,
@@ -32,7 +32,7 @@
     "legacySchoolPagesRedirected": 23,
     "legacySchoolPagesPending": 1,
     "totalPermanentRedirects": 27,
-    "oldApplicationPdfRedirect": "Supplied current Google Drive PDF",
+    "oldApplicationPdfRedirect": "Current school-hosted application PDF",
     "liveVerification": "Not performed after deployment; changes remain local"
   },
   "bookingCalendarUrl": "https://calendar.app.google/rQCZKfAzNZM5TZcx9",
