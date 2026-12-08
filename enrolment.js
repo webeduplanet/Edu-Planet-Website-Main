@@ -1,31 +1,21 @@
-// Prepare a personalised invitation in this page; nothing is stored or submitted.
+// Sharing is ready without a form; copying never submits or stores a referral.
 (function(){'use strict';
 for(const share of document.querySelectorAll('[data-referral-share]')){
- const button=share.querySelector('[data-copy-referral]'),message=share.querySelector('[data-referral-message]'),status=share.querySelector('[data-referral-status]');
- const name=share.querySelector('[data-referral-name]'),mobile=share.querySelector('[data-referral-mobile]'),fields=share.querySelector('[data-referral-fields]');
- if(!button||!message||!status||!name||!mobile||!fields)continue;
- const template=message.value;
- function updatePreview(){
-  const sender=name.value.trim(),phone=mobile.value.trim(),digits=phone.replace(/\D/g,'');
-  name.setCustomValidity(sender?'':'Enter your name.');
-  mobile.setCustomValidity(phone&&(!/^[+\d\s().-]+$/u.test(phone)||digits.length<10||digits.length>15)?'Enter a mobile number with 10 to 15 digits.':'');
-  message.value=template.replace(/\[your name\]|\[your mobile number\]/g,token=>token==='[your name]'?(sender||token):(phone||token));
- }
- for(const field of [name,mobile])field.addEventListener('input',()=>{updatePreview();status.textContent='';});
- fields.hidden=false;button.hidden=false;
- for(const opener of document.querySelectorAll('[data-open-referral-composer]'))opener.hidden=false;
- updatePreview();
+ const button=share.querySelector('[data-copy-referral]'),message=share.querySelector('[data-referral-message]'),status=share.querySelector('[data-referral-status]'),fallback=share.querySelector('[data-referral-fallback]');
+ if(!button||!message||!status)continue;
+ if(fallback)fallback.hidden=true;
+ button.hidden=false;
  button.addEventListener('click',async()=>{
-  updatePreview();
-  if(!name.reportValidity()||!mobile.reportValidity())return;
   button.disabled=true;status.textContent='';
   try{
    if(!navigator.clipboard?.writeText)throw new Error('Copy unavailable');
    await navigator.clipboard.writeText(message.value);
-   status.textContent='Invitation copied. Paste it into a message to the family.';
+   if(fallback)fallback.hidden=true;
+   status.textContent='Message copied. Paste it into WhatsApp or another message.';
   }catch{
+   if(fallback)fallback.hidden=false;
    message.focus();message.select();
-   status.textContent='Copy the message above, then paste it into a message to the family.';
+   status.textContent=fallback?'Copy the message below, then send it to the family.':'Copy the message above, then send it to the family.';
   }finally{button.disabled=false;}
  });
 }

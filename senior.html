@@ -27,7 +27,7 @@ setTimeout(function () {
      block rendering or to fail on a filtered network. -->
 <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css?v=35b95e7e6d">
-<link rel="stylesheet" href="preview.css?v=253f804f46"><link rel="stylesheet" href="focused.css?v=896fc9d4fa"><link rel="stylesheet" href="enrolment.css?v=46add94f44"><link rel="canonical" href="https://www.eduplanet.co.za/senior.html">
+<link rel="stylesheet" href="preview.css?v=253f804f46"><link rel="stylesheet" href="focused.css?v=896fc9d4fa"><link rel="stylesheet" href="enrolment.css?v=6abbfa1216"><link rel="canonical" href="https://www.eduplanet.co.za/senior.html">
 <meta property="og:url" content="https://www.eduplanet.co.za/senior.html">
 <meta property="og:image" content="https://www.eduplanet.co.za/assets/img/hero-poster.jpg">
 <meta name="robots" content="noindex, nofollow">
@@ -253,7 +253,7 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
   </aside>
   <details class="fee-disclosure fee-referral-offer">
    <summary><span>Parent referral programme<small>Refer a family. Receive R1,000 towards your school fees.</small></span></summary>
-   <div class="fee-disclosure__body"><p>Invite a family to apply. Ask them to enter <strong>your name and mobile number</strong> in “Who referred you to EduPlanet?” on their application.</p><p>Your R1,000 school-fee credit follows after the referred learner successfully completes <strong>three paid months</strong>, provided your family’s account is <strong>in good standing</strong>.</p><a class="text-link" href="#parent-referral-programme" data-open-dialog="parent-referral-programme" aria-haspopup="dialog" aria-controls="parent-referral-programme">Get an invitation to share</a></div>
+   <div class="fee-disclosure__body"><p>Invite a family to apply. Ask them to enter <strong>your name and mobile number</strong> in “Who referred you to EduPlanet?” on their application.</p><p>Your R1,000 school-fee credit follows after the referred learner successfully completes <strong>three paid months</strong>, provided your family’s account is <strong>in good standing</strong>.</p><a class="text-link" href="#parent-referral-programme" data-open-dialog="parent-referral-programme" aria-haspopup="dialog" aria-controls="parent-referral-programme">Share with a family</a></div>
   </details>
   <details id="fee-scholarship-offer" class="fee-scholarship-offer" aria-labelledby="fee-scholarship-title">
    <summary><span id="fee-scholarship-title">Scholarships &amp; financial aid</span></summary>
@@ -316,21 +316,17 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
  <button type="button" class="btn btn--primary" data-close-dialog>Close stationery details</button>
 </dialog>
 
-<dialog class="preview-dialog fee-info-dialog referral-programme-dialog" id="parent-referral-programme" aria-labelledby="parent-referral-programme-title" aria-describedby="referral-composer-description">
- <div class="preview-dialog__top"><h2 id="parent-referral-programme-title">Prepare your invitation</h2><button type="button" data-close-dialog aria-label="Close invitation">×</button></div>
- <p id="referral-composer-description">Add your details, then copy the message to send to the family.</p>
- <div class="referral-share" data-referral-share>
-  <div class="referral-composer-fields" data-referral-fields hidden>
-   <div><label for="referral-parent-name">Your name</label><input id="referral-parent-name" type="text" autocomplete="name" maxlength="80" required autofocus data-referral-name></div>
-   <div><label for="referral-parent-mobile">Your mobile number</label><input id="referral-parent-mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required data-referral-mobile></div>
-  </div>
-  <p class="referral-composer-note">Your details stay on this page and appear in the invitation you copy.</p>
-  <div class="referral-message-preview"><label for="dialog-referral-invitation">Message preview</label><textarea id="dialog-referral-invitation" rows="6" readonly data-referral-message>I thought EduPlanet might suit your family. You can apply here: https://docs.google.com/forms/d/e/1FAIpQLScvcPgIQBKiv7iKn_6qZiruPIOeQ464HQEsWTzH6ri8QJT2MA/viewform
+<dialog class="preview-dialog fee-info-dialog referral-programme-dialog" id="parent-referral-programme" aria-labelledby="parent-referral-programme-title" aria-describedby="referral-share-description">
+ <div class="preview-dialog__top"><h2 id="parent-referral-programme-title">Share EduPlanet</h2><button type="button" data-close-dialog aria-label="Close sharing options" autofocus>×</button></div>
+ <p id="referral-share-description">Share this message with a family you know.</p>
+ <div class="referral-share" data-referral-share><div class="referral-message-preview"><label for="dialog-referral-message">Message to share</label><textarea id="dialog-referral-message" rows="8" readonly data-referral-message>Hi! Have a look at EduPlanet Independent School in Gqeberha for your child.
 
-If you apply, please enter [your name] ([your mobile number]) under “Who referred you to EduPlanet?” so the school can record the referral.</textarea></div>
-  <div class="referral-actions"><button class="btn btn--primary" type="button" data-copy-referral hidden>Copy invitation</button><a class="referral-details-link" href="https://docs.google.com/forms/d/e/1FAIpQLScvcPgIQBKiv7iKn_6qZiruPIOeQ464HQEsWTzH6ri8QJT2MA/viewform" target="_blank" rel="noopener">View application form</a></div>
-  <p class="referral-copy-status" data-referral-status role="status" aria-live="polite"></p>
- </div>
+Grades RR–12 · Christian values · Small classes.
+FREE aftercare for Grades RR–1, after school until 5pm.
+
+Apply for 2027: https://docs.google.com/forms/d/e/1FAIpQLScvcPgIQBKiv7iKn_6qZiruPIOeQ464HQEsWTzH6ri8QJT2MA/viewform
+
+If you apply, please enter my name and mobile number under “Who referred you to EduPlanet?” so the school can record the referral.</textarea></div><div class="referral-actions"><a class="btn btn--primary referral-whatsapp" href="https://wa.me/?text=Hi%21%20Have%20a%20look%20at%20EduPlanet%20Independent%20School%20in%20Gqeberha%20for%20your%20child.%0A%0AGrades%20RR%E2%80%9312%20%C2%B7%20Christian%20values%20%C2%B7%20Small%20classes.%0AFREE%20aftercare%20for%20Grades%20RR%E2%80%931%2C%20after%20school%20until%205pm.%0A%0AApply%20for%202027%3A%20https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLScvcPgIQBKiv7iKn_6qZiruPIOeQ464HQEsWTzH6ri8QJT2MA%2Fviewform%0A%0AIf%20you%20apply%2C%20please%20enter%20my%20name%20and%20mobile%20number%20under%20%E2%80%9CWho%20referred%20you%20to%20EduPlanet%3F%E2%80%9D%20so%20the%20school%20can%20record%20the%20referral." target="_blank" rel="noopener" data-referral-whatsapp>Share on WhatsApp</a><button class="btn btn--ghost" type="button" data-copy-referral hidden>Copy message</button></div><p class="referral-copy-status" data-referral-status role="status" aria-live="polite"></p></div>
  <p class="referral-dialog-conditions"><strong>When you receive your credit</strong><span>Your <b>R1,000 school-fee credit</b> is applied after the referred learner successfully completes <b>three paid months</b>, provided your family’s account is <b>in good standing</b>.</span></p>
 </dialog>
 </main><footer class="footer" id="shared-footer">
@@ -389,4 +385,4 @@ If you apply, please enter [your name] ([your mobile number]) under “Who refer
       <span>EMIS 200100266  ·  Exam centre 4342022  ·  Reg 2016/040404/07</span>
     </div>
   </div>
-</footer><script src="assets/js/main.js?v=1536471fca" defer></script><script src="preview.js?v=e9f47c866a" defer></script><script src="focused.js?v=ba3623965b" defer></script><script src="enrolment.js?v=5c466481fe" defer></script></body></html>
+</footer><script src="assets/js/main.js?v=1536471fca" defer></script><script src="preview.js?v=e9f47c866a" defer></script><script src="focused.js?v=ba3623965b" defer></script><script src="enrolment.js?v=f9ec7e9fea" defer></script></body></html>

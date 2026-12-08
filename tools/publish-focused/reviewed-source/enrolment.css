@@ -331,17 +331,15 @@
 .referral-dialog-conditions { background:#edf5fa; padding:16px 18px; border-radius:5px; font-size:1rem; line-height:1.6; }
 .referral-copy-status { color:var(--brand); font-size:.9375rem; line-height:1.5; margin:12px 0 0; }
 .referral-copy-status:empty { display:none; }
-#referral-composer-description { margin:0 0 20px; font-size:1rem; }
-.referral-composer-fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.referral-composer-fields label,.referral-message-preview label { display:block; color:#103d64; font-size:1rem; font-weight:650; margin-bottom:8px; }
-.referral-composer-fields input,.referral-message-preview textarea { width:100%; min-width:0; padding:11px 12px; border:1px solid #aabfce; border-radius:5px; color:var(--text); background:#fff; font:inherit; font-size:1rem; line-height:1.5; }
-.referral-composer-fields input { min-height:48px; }
-.referral-message-preview textarea { resize:vertical; overflow-wrap:anywhere; }
-.referral-composer-fields input:focus-visible,.referral-message-preview textarea:focus-visible { outline:3px solid #8ac7ee; outline-offset:2px; }
-.referral-composer-note { font-size:.875rem; line-height:1.5; color:var(--text-muted); margin:12px 0 20px; }
+#referral-share-description { margin:0 0 20px; font-size:1rem; }
+.referral-message-preview { margin-top:18px; }
+.referral-message-preview label { display:block; color:#103d64; font-size:1rem; font-weight:650; margin-bottom:8px; }
+.referral-message-preview textarea { width:100%; min-width:0; padding:11px 12px; border:1px solid #aabfce; border-radius:5px; color:var(--text); background:#fff; font:inherit; font-size:1rem; line-height:1.5; resize:vertical; overflow-wrap:anywhere; }
+.referral-message-preview textarea:focus-visible { outline:3px solid #8ac7ee; outline-offset:2px; }
+.referral-actions .referral-whatsapp { background:#0c6f50; border-color:#0c6f50; color:#fff; }
+.referral-actions .referral-whatsapp:hover { background:#095a41; border-color:#095a41; color:#fff; }
 .referral-programme-dialog .referral-dialog-conditions { margin:24px 0 0; }
-.referral-share [hidden],.referral-actions [hidden] { display:none!important; }
-.referral-noscript { font-size:1rem; line-height:1.6; }
+.referral-share [hidden] { display:none!important; }
 .application-referral-note { margin-top:24px; padding:20px 22px; background:#edf5fa; border-left:4px solid var(--brand); border-radius:5px; }
 .enrolment-page .application-referral-note h3 { margin:0 0 10px; font-size:1.125rem; color:#103d64; }
 .enrolment-page .application-referral-note p { margin:0 0 12px; font-size:1rem; }
@@ -355,6 +353,5 @@
 }
 @media(max-width:480px) {
  .referral-actions { align-items:flex-start; flex-direction:column; gap:6px; }
- .referral-composer-fields { grid-template-columns:1fr; }
  .referral-actions .btn { width:100%; text-align:center; justify-content:center; white-space:normal; }
 }

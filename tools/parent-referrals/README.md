@@ -20,6 +20,6 @@ Each submitted answer is saved with the applicant's other Google Forms responses
 
 Before launch, preview the form and confirm the question appears on all application paths and can be left blank. Check the question's response column if using a linked sheet. No test application has been submitted during website work.
 
-For applications using the downloadable PDF, add the same optional question to that PDF or record it when entering the paper application. The external PDF has not been changed.
+For applications using the downloadable PDF, add the same optional question to that PDF or record it when entering the paper application. The supplied downloadable PDF is kept unchanged.
 
-Prepare invitation opens a composer for the referring parent’s name and mobile number. These details are inserted into a message preview with the existing application link. Parents copy the completed message and choose where to send it. Nothing is saved or submitted by the composer; attribution is recorded only when the applicant submits the Google Form.
+Share on WhatsApp opens the ready-written invitation without a fixed recipient. Parents choose whom to share it with and review/send it in WhatsApp. Copy message copies the same invitation; no parent details are requested or saved by the website. The generic message asks the applicant to name the parent who referred them. Only the submitted application records the referral. Existing WhatsApp contact links still use the school's enrolment number.

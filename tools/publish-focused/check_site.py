@@ -2,7 +2,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, parse_qs
 import argparse
 import json
 import re
@@ -63,6 +63,15 @@ def check(preview=False):
             target_exists(name, link)
         require(not re.search(r'\[[A-Z_]+_URL\]|/focused/', text), f'{name}: unresolved token or preview URL')
         require('fees-dialog' in page.ids, f'{name}: shared fee dialog missing')
+        require(not any('data-referral-name' in attrs or 'data-referral-mobile' in attrs for tag, attrs in page.nodes), f'{name}: referral sharing must not request parent details')
+        for tag, attrs in page.nodes:
+            if tag == 'a' and urlsplit(attrs.get('href', '')).netloc == 'wa.me':
+                destination = urlsplit(attrs['href'])
+                if 'data-referral-whatsapp' in attrs:
+                    message = parse_qs(destination.query).get('text', [''])[0]
+                    require(destination.path in ('', '/') and application in message, f'{name}: referral sharing must offer recipient choice and the application link')
+                else:
+                    require(destination.path == '/27696683171', f'{name}: school WhatsApp contact number changed')
         require(any(tag == 'option' and attrs.get('value') == 'RR' and attrs.get('data-fee-group') == '0' for tag, attrs in page.nodes), f'{name}: Grade RR must share Grade R fees')
         require('Grades R–1' not in text, f'{name}: aftercare must include Grades RR–1')
         require('scholarship-dialog' not in page.ids and 'scholarship-interest-form' not in page.ids, f'{name}: old scholarship email popup must be removed')
