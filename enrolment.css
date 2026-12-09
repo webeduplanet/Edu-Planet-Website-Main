@@ -182,6 +182,12 @@
 .selected-grade-monthly dd { font-size:1.25rem; }
 .selected-grade-fees dt { font-size:1rem; }
 .fee-row-hint { display:block; font-size:.875rem; font-weight:400; margin-top:3px; }
+/* Keep the action with its label and the estimated value with its amount. */
+.selected-grade-fees>.selected-grade-inclusions { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.selected-grade-inclusions [data-inclusions-value] { color:var(--text-muted); white-space:normal; text-align:right; }
+.selected-grade-inclusions .fee-inclusions-breakdown { color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+.selected-grade-inclusions .fee-inclusions-breakdown:hover { color:#07355c; }
+.selected-grade-inclusions .fee-inclusions-breakdown:focus-visible { outline:3px solid #8ac7ee; outline-offset:4px; border-radius:2px; }
 .selected-grade-inclusions dd a { display:block; text-align:right; color:var(--brand); text-decoration:underline; text-underline-offset:3px; padding:3px 0; }
 .selected-grade-inclusions dd a:hover { color:#07355c; }
 .selected-grade-inclusions dd a:focus-visible { outline:3px solid #8ac7ee; outline-offset:4px; border-radius:2px; }
