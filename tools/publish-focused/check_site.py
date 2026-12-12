@@ -99,11 +99,12 @@ def check(preview=False):
         discounts = re.search(r'<details\b[^>]*\bid="fee-discounts"[^>]*>(.*?)</details>', text, re.S)
         require(bool(discounts), f'{name}: missing advance-payment disclosure')
         if discounts:
-            require('<summary>Pay fees upfront and save!</summary>' in discounts[1],
+            require('>Fee discounts</span>' in discounts[1] and '>Sibling discounts</h4>' in discounts[1],
                     f'{name}: missing discount summary')
             require(not any('open' in attrs for _, attrs in page.nodes if attrs.get('id') == 'fee-discounts'),
                     f'{name}: discounts must start collapsed')
-            require(re.findall(r'<li>(.*?)</li>', discounts[1]) == [row['label'] for row in fee_rows[2:]],
+            rates = re.search(r'<ul\b[^>]*class="fee-discount-rates"[^>]*>(.*?)</ul>', discounts[1], re.S)
+            require(bool(rates) and re.findall(r'<li>(.*?)</li>', rates[1]) == [row['label'] for row in fee_rows[2:]],
                     f'{name}: incorrect discount rates before grade selection')
             for section, rows in [(discounts[1], fee_rows[2:])]:
                 panels = re.findall(r'<dl class="selected-grade-fees" data-fee-group-panel="(\d+)" hidden>(.*?)</dl>', section, re.S)

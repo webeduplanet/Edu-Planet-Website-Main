@@ -237,15 +237,22 @@
 }
 
 /* Compact arrangements with native expanding toggles. */
-.arrangements-section { padding:20px 24px 0; }
-.arrangements-section>h3 { margin:0 0 12px; font-size:1.25rem; }
+.arrangements-section { padding:0; }
+.arrangements-section__body { padding:0 24px; }
 .arrangement-item { border-top:1px solid #d5e2eb; }
+.arrangements-section>summary,
 .arrangement-item>summary { display:flex; align-items:center; gap:14px; min-height:64px; padding:16px 0; list-style:none; cursor:pointer; color:var(--text); font-size:1rem; font-weight:650; line-height:1.45; }
+.arrangements-section>summary::-webkit-details-marker,
 .arrangement-item>summary::-webkit-details-marker { display:none; }
+.arrangements-section>summary::after,
 .arrangement-item>summary::after { content:'+'; margin-left:auto; width:28px; height:28px; display:flex; align-items:center; justify-content:center; flex:none; border-radius:4px; background:#edf4f8; color:var(--brand); font-size:1.5rem; font-weight:400; }
+.arrangements-section[open]>summary::after,
 .arrangement-item[open]>summary::after { content:'−'; }
+.arrangements-section>summary:hover,
 .arrangement-item>summary:hover { color:var(--brand); }
+.arrangements-section>summary:focus-visible,
 .arrangement-item>summary:focus-visible { outline:3px solid #8ac7ee; outline-offset:3px; border-radius:4px; }
+.arrangements-section>summary { padding:18px 24px; font-size:1.125rem; font-weight:700; }
 .arrangement-item summary small { display:block; margin-top:3px; color:var(--text-muted); font-size:.875rem; font-weight:400; line-height:1.5; }
 .arrangement-body { padding:0 0 20px; }
 .arrangements-section .arrangement-body p { margin:0; font-size:1rem; line-height:1.55; }
@@ -267,7 +274,8 @@
 .financial-support-options span { color:#e2edf5; }
 .fee-scholarship-offer .scholarship-conditions { margin:14px 0 0; }
 @media(max-width:480px) {
- .arrangements-section { padding:20px 18px 0; }
+ .arrangements-section>summary { padding:18px; }
+ .arrangements-section__body { padding-inline:18px; }
  .arrangement-action { width:100%; justify-content:center; text-align:center; box-sizing:border-box; }
  .arrangement-rates>div { padding-inline:8px; gap:8px; }
 }
@@ -360,4 +368,41 @@
 @media(max-width:480px) {
  .referral-actions { align-items:flex-start; flex-direction:column; gap:6px; }
  .referral-actions .btn { width:100%; text-align:center; justify-content:center; white-space:normal; }
+}
+
+/* One compact, consistent group for optional fee information. */
+.fee-options { margin-top:24px; border:1px solid #cedee9; border-radius:10px; background:#fff; overflow:hidden; }
+.fee-options>.fee-option { margin:0; padding:0; border:0; border-radius:0; background:transparent; color:var(--text); }
+.fee-options>.fee-option+.fee-option { border-top:1px solid #dce6ed; }
+.fee-options>.fee-option>summary { display:flex; align-items:center; gap:14px; min-height:84px; padding:16px 18px; list-style:none; cursor:pointer; color:var(--text); font-size:1rem; font-weight:700; line-height:1.35; }
+.fee-options>.fee-option>summary::-webkit-details-marker { display:none; }
+.fee-option__label { display:block; min-width:0; }
+.fee-options .fee-option__title { display:block; font-size:1rem; font-weight:700; line-height:1.35; }
+.fee-options .fee-option__hint { display:block; margin-top:4px; color:var(--text-muted); font-size:.8125rem; font-weight:400; line-height:1.45; }
+.fee-options>.fee-option>summary::after { content:'+'; display:flex; align-items:center; justify-content:center; flex:none; width:28px; height:28px; margin-left:auto; border:1px solid #cfdeea; border-radius:50%; background:#f2f7fb; color:var(--brand); font-size:1.375rem; font-weight:400; line-height:1; }
+.fee-options>.fee-option[open]>summary { background:#f3f8fc; }
+.fee-options>.fee-option[open]>summary::after { content:'−'; border-color:var(--brand); background:var(--brand); color:#fff; }
+.fee-options>.fee-option>summary:hover { background:#f3f8fc; }
+.fee-options>.fee-option>summary:focus-visible { outline:3px solid #65ace0; outline-offset:-4px; border-radius:6px; }
+.fee-options>.fee-option>.fee-option__body { padding:16px 18px 20px; }
+.fee-options .fee-option__subheading { margin:0 0 12px; color:var(--brand); font-size:1rem; font-weight:700; line-height:1.4; }
+.fee-options .fee-option__body p { margin:0 0 12px; color:var(--text-muted); font-size:.9375rem; line-height:1.6; }
+.fee-options .fee-option__body p:last-child { margin-bottom:0; }
+.fee-options .arrangement-item:first-child { border-top:0; }
+.fee-options .arrangement-item>summary { min-height:60px; padding-block:12px; font-size:.9375rem; }
+.fee-options .arrangement-item summary small { font-size:.8125rem; }
+.fee-options .financial-support-options { margin:0 0 16px; }
+.fee-options .financial-support-options li { border-left-color:#b7d5e9; }
+.fee-options .financial-support-options strong { color:var(--text); }
+.fee-options .financial-support-options span { color:var(--text-muted); font-size:.9375rem; }
+.fee-options .fee-scholarship-offer .scholarship-conditions { margin-top:14px; color:var(--text-muted); font-size:.8125rem; }
+.fee-options .fee-scholarship-offer .btn { background:var(--brand); border-color:var(--brand); color:#fff; }
+.fee-options .fee-scholarship-offer .btn:hover { background:#07355b; border-color:#07355b; }
+.fee-sibling-discount { margin-top:20px; padding-top:18px; border-top:1px solid #dce6ed; }
+.fee-sibling-rates { margin:0 0 14px; }
+.fee-sibling-rates>div { display:flex; justify-content:space-between; gap:16px; padding-block:7px; font-size:.9375rem; line-height:1.5; }
+.fee-sibling-rates dd { margin:0; color:var(--brand); font-weight:700; white-space:nowrap; }
+@media(max-width:480px) {
+ .fee-options>.fee-option>summary { padding:15px 14px; gap:12px; }
+ .fee-options>.fee-option>.fee-option__body { padding:14px 14px 18px; }
 }

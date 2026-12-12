@@ -27,7 +27,7 @@ setTimeout(function () {
      block rendering or to fail on a filtered network. -->
 <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css?v=35b95e7e6d">
-<link rel="stylesheet" href="preview.css?v=253f804f46"><link rel="stylesheet" href="focused.css?v=896fc9d4fa"><link rel="stylesheet" href="enrolment.css?v=428c1692e8"><link rel="canonical" href="https://www.eduplanet.co.za/school-life.html">
+<link rel="stylesheet" href="preview.css?v=253f804f46"><link rel="stylesheet" href="focused.css?v=896fc9d4fa"><link rel="stylesheet" href="enrolment.css?v=f91f719423"><link rel="canonical" href="https://www.eduplanet.co.za/school-life.html">
 <meta property="og:url" content="https://www.eduplanet.co.za/school-life.html">
 <meta property="og:image" content="https://www.eduplanet.co.za/assets/img/hero-poster.jpg">
 <meta name="robots" content="noindex, nofollow">
@@ -181,9 +181,11 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
    <p>Valued at <strong>R650/month</strong> · After school until <strong>5pm</strong>.</p>
   </aside>
   <p class="fee-payment-note">12 payments per year. Registration is separate and non-refundable.</p>
-  <details class="fee-disclosure fee-discounts" id="fee-discounts">
-   <summary>Pay fees upfront and save!</summary>
-   <div class="fee-disclosure__body">
+  <div class="fee-options">
+  <details class="fee-option fee-disclosure fee-discounts" id="fee-discounts">
+   <summary><span class="fee-option__label"><span class="fee-option__title">Fee discounts</span><small class="fee-option__hint">Upfront payment savings &amp; sibling discounts</small></span></summary>
+   <div class="fee-disclosure__body fee-option__body">
+    <h4 class="fee-option__subheading">Pay upfront and save</h4>
     <ul class="fee-discount-rates" data-fee-group-panel="">
      <li>3 months (5% discount)</li>
      <li>6 months (7.5% discount)</li>
@@ -224,11 +226,18 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
      <div><dt>6 months (7.5% discount)</dt><dd>R16,928</dd></div>
      <div><dt>12 months (10% discount)</dt><dd>R32,940</dd></div>
     </dl>
+    <div class="fee-sibling-discount">
+     <h4 class="fee-option__subheading">Sibling discounts</h4>
+     <p>On annual school fees for families with two or more enrolled children:</p>
+     <dl class="fee-sibling-rates"><div><dt>Second child</dt><dd>5%</dd></div><div><dt>Third and fourth children</dt><dd>10% each</dd></div></dl>
+     <p>Accounts must be up to date. Parents or guardians must submit an unabridged birth certificate for each child, confirming that the children share the same biological parent(s).</p>
+    </div>
    </div>
   </details>
 
-  <aside class="optional-services arrangements-section" aria-labelledby="fee-optional-services-title">
-   <h3 id="fee-optional-services-title">Additional arrangements</h3>
+  <details class="fee-option optional-services arrangements-section" aria-labelledby="fee-optional-services-title">
+   <summary id="fee-optional-services-title"><span class="fee-option__label"><span class="fee-option__title">Separate charges</span><small class="fee-option__hint">Stationery and optional services</small></span></summary>
+   <div class="arrangements-section__body fee-option__body">
    <details class="arrangement-item">
     <summary><span>Stationery offer<small>Grades 4–12 · R1,350 full-year combo</small></span></summary>
     <div class="arrangement-body">
@@ -250,14 +259,15 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
     <summary><span>Special activities<small>Charged separately</small></span></summary>
     <div class="arrangement-body"><p>Events, excursions, camps and sports tours are charged separately. Costs are communicated in advance.</p></div>
    </details>
-  </aside>
-  <details class="fee-disclosure fee-referral-offer">
-   <summary><span>Parent referral programme<small>Refer a family. Receive R1,000 towards your school fees.</small></span></summary>
-   <div class="fee-disclosure__body"><p>Invite a family to apply. Ask them to enter <strong>your name and mobile number</strong> in “Who referred you to EduPlanet?” on their application.</p><p>Your R1,000 school-fee credit follows after the referred learner successfully completes <strong>three paid months</strong>, provided your family’s account is <strong>in good standing</strong>.</p><a class="text-link" href="#parent-referral-programme" data-open-dialog="parent-referral-programme" aria-haspopup="dialog" aria-controls="parent-referral-programme">Share with a family</a></div>
+   </div>
   </details>
-  <details id="fee-scholarship-offer" class="fee-scholarship-offer" aria-labelledby="fee-scholarship-title">
-   <summary><span id="fee-scholarship-title">Scholarships &amp; financial aid</span></summary>
-   <div class="financial-support-body">
+  <details class="fee-option fee-disclosure fee-referral-offer">
+   <summary><span class="fee-option__label"><span class="fee-option__title">Parent referral programme</span><small class="fee-option__hint">R1,000 school fee credit for qualifying referrals</small></span></summary>
+   <div class="fee-disclosure__body fee-option__body"><p>Invite a family to apply. Ask them to enter <strong>your name and mobile number</strong> in “Who referred you to EduPlanet?” on their application.</p><p>Your R1,000 school-fee credit follows after the referred learner successfully completes <strong>three paid months</strong>, provided your family’s account is <strong>in good standing</strong>.</p><a class="text-link" href="#parent-referral-programme" data-open-dialog="parent-referral-programme" aria-haspopup="dialog" aria-controls="parent-referral-programme">Share with a family</a></div>
+  </details>
+  <details id="fee-scholarship-offer" class="fee-option fee-scholarship-offer" aria-labelledby="fee-scholarship-title">
+   <summary><span id="fee-scholarship-title" class="fee-option__label"><span class="fee-option__title">Scholarships &amp; financial aid</span><small class="fee-option__hint">Explore support options and register interest</small></span></summary>
+   <div class="financial-support-body fee-option__body">
    <ul class="financial-support-options">
     <li><strong>Scholarships</strong><span>Third-party opportunities for exceptional academic performers.</span></li>
     <li><strong>Financial aid</strong><span>Express interest in help with school fees.</span></li>
@@ -266,6 +276,7 @@ m301 -153 c58 -22 74 -119 28 -171 -24 -27 -36 -32 -95 -36 l-67 -6 0 112 0
    <p class="scholarship-conditions">Subject to availability and eligibility. Registering interest does not guarantee funding.</p>
    </div>
   </details>
+  </div>
  </section>
  <div id="fee-next-actions" class="fee-next-actions">
   <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScvcPgIQBKiv7iKn_6qZiruPIOeQ464HQEsWTzH6ri8QJT2MA/viewform" data-fees-apply>Apply now</a>
